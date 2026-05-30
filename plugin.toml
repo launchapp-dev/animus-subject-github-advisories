@@ -1,0 +1,74 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-github-advisories"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "GitHub global security advisories subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-github-advisories"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "github.advisory/list",
+  "github.advisory/get",
+  "github.advisory/schema",
+  "health/check",
+]
+subject_kinds = ["github.advisory"]
+
+[[env]]
+key = "GITHUB_ADVISORIES_API_URL"
+description = "Optional GitHub API base URL. Defaults to https://api.github.com."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_TOKEN"
+description = "Optional GitHub token for higher rate limits. Falls back to GITHUB_TOKEN."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_PAGE"
+description = "Optional advisories page number. Defaults to 1."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_LIMIT"
+description = "Optional maximum advisory count from 1 to 100. Defaults to 25."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_SORT"
+description = "Optional sort field: updated, published, epss_percentage, or epss_percentile. Defaults to updated."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_DIRECTION"
+description = "Optional sort direction, asc or desc. Defaults to desc."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_TYPE"
+description = "Optional advisory type filter such as reviewed, unreviewed, or malware."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_SEVERITY"
+description = "Optional severity filter such as low, medium, high, or critical."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_ECOSYSTEM"
+description = "Optional package ecosystem filter such as npm, pip, go, maven, or rubygems."
+required = false
+
+[[env]]
+key = "GITHUB_ADVISORIES_LOCAL_QUERY"
+description = "Optional local text query applied to advisories after fetch."
+required = false
